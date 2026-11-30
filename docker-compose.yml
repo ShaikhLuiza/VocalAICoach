@@ -1,0 +1,14 @@
+services:
+  vocalife-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vocalife-ai-prototype
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - VOICE_PROVIDER_KEY=${VOICE_PROVIDER_KEY:-}
+      - LLM_COACH_KEY=${LLM_COACH_KEY:-}
+    restart: unless-stopped

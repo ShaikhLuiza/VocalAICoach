@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VocaLife AI — Your Everyday Life Coach</title>
+  <link rel="stylesheet" href="/styles.css?v=coach-v1" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <span class="badge">Everyday access for all</span>
+        <h1>VocaLife AI</h1>
+        <p class="subtitle">A voice-first life coach for real, everyday life</p>
+      </div>
+      <div class="controls-inline">
+        <label for="langSelect" class="sr-only">Language</label>
+        <select id="langSelect">
+          <option value="en-IN">English (en-IN)</option>
+          <option value="hi-IN">हिन्दी (hi-IN)</option>
+          <option value="mr-IN">मराठी (mr-IN)</option>
+        </select>
+        <button id="resetBtn" type="button" class="btn secondary">Reset Day</button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#schedule" data-view="schedule">My Day</a>
+      <a href="#coach" data-view="coach">Voice Coach</a>
+      <a href="#history" data-view="history">Activity</a>
+    </nav>
+
+    <section id="dashboardView" class="page-view" aria-labelledby="dashboardTitle">
+      <section class="welcome-card">
+        <div>
+          <span class="eyebrow">YOUR DAY, IN BALANCE</span>
+          <h2 id="dashboardTitle">How are you doing today?</h2>
+          <p class="muted">Talk through a hectic day, get a gentle next step, and make room for what matters.</p>
+        </div>
+        <a class="btn primary nav-cta" href="#coach">Talk to your coach</a>
+      </section>
+      <section class="summary-grid" aria-label="Day summary">
+        <article class="card summary-card"><span class="muted">Planned things</span><strong id="summaryTasks">0</strong></article>
+        <article class="card summary-card"><span class="muted">Done so far</span><strong id="summaryCompleted">0</strong></article>
+        <article class="card summary-card"><span class="muted">Check-ins together</span><strong id="summaryHistory">0</strong></article>
+      </section>
+      <section class="card dashboard-coach-card">
+        <div class="card-head"><h2>A small next step</h2><a href="#coach" class="text-link">Talk it through</a></div>
+        <p id="dashboardCoachText" class="muted">Tell your coach how the day is going to get a few realistic options.</p>
+        <ul id="dashboardSuggestions" class="suggestion-list"></ul>
+      </section>
+      <section class="card dashboard-schedule">
+        <div class="card-head">
+          <h2>Your plans at a glance</h2>
+          <a href="#schedule" class="text-link">See my day</a>
+        </div>
+        <ul id="dashboardScheduleList" class="schedule-list"></ul>
+      </section>
+    </section>
+
+    <section id="scheduleView" class="page-view" aria-labelledby="scheduleTitle" hidden>
+      <div class="page-heading">
+        <div><span class="eyebrow">A FLEXIBLE GUIDE</span><h2 id="scheduleTitle">My Day</h2><p class="muted">A glance at what you had in mind. It is okay to adjust as life happens.</p></div>
+      </div>
+      <section class="card">
+        <div class="card-head"><h2>Your plans</h2><span class="muted small">A guide, not a rulebook</span></div>
+        <ul id="scheduleList" class="schedule-list"></ul>
+      </section>
+    </section>
+
+    <section id="coachView" class="page-view" aria-labelledby="coachTitle" hidden>
+      <div class="page-heading">
+        <div><span class="eyebrow">A SPACE TO RESET</span><h2 id="coachTitle">Life Coach</h2><p class="muted">Tell me what happened. We can figure out one kind, realistic next step together.</p></div>
+      </div>
+      <section class="card voice-panel" aria-label="Voice Command Center">
+        <div class="voice-header">
+          <div><h2>How has your day been?</h2><p class="muted">For example: “Aaj ka din bahot hectic tha, baki tasks kaise manage karun?”</p></div>
+          <button id="micBtn" type="button" class="btn primary mic-btn">
+            <span id="micIcon">●</span>
+            <span id="micLabel">Start Speaking</span>
+          </button>
+        </div>
+        <div id="statusBanner" class="status-banner">Ready when you are. Share what is on your mind.</div>
+        <div class="transcript-box">
+          <label for="transcriptInput">Talk or type—whatever feels easier</label>
+          <div class="input-row">
+            <input id="transcriptInput" type="text" aria-label="Message for your life coach" placeholder="Aaj ka din hectic tha..." />
+            <button id="applyVoiceBtn" type="button" class="btn primary">Ask Coach</button>
+          </div>
+          <p class="command-help">You can also say: “Add reading at 8 am,” “Move deep work to 10 am,” “Postpone errands by 2 days,” or “Remove workout.” Fixed commitments always ask before changing.</p>
+        </div>
+        <div class="presets">
+          <span class="presets-label">Try saying:</span>
+          <button type="button" class="chip" data-lang="hi-IN" data-text="Aaj ka din bahot hectic tha, baki ke tasks kaise manage honge? Gym nahi ja paunga.">Hectic day + missed gym</button>
+          <button type="button" class="chip" data-lang="en-IN" data-text="I feel overwhelmed and still have studying to do. Help me make it manageable.">Overwhelmed with work</button>
+          <button type="button" class="chip" data-lang="mr-IN" data-text="आजचा दिवस खूप धावपळीचा होता, आता काय करू?">आजचा दिवस खूप धावपळीचा</button>
+        </div>
+        <div id="coachReply" class="coach-reply"><strong>Your coach:</strong> <span id="coachText">Share how your day is going, and we will find a manageable next step.</span></div>
+        <section class="coach-suggestions" aria-live="polite">
+          <h3>Some gentle options</h3>
+          <ul id="coachSuggestions" class="suggestion-list"></ul>
+        </section>
+        <section id="confirmationArea" class="confirmation-area" aria-live="assertive" hidden>
+          <h3 id="confirmationTitle">Before I make this change</h3>
+          <ul id="consequencesList"></ul>
+          <div class="confirmation-actions">
+            <button id="confirmChangeBtn" type="button" class="btn primary">Confirm change</button>
+            <button id="cancelChangeBtn" type="button" class="btn secondary">Keep current plan</button>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="historyView" class="page-view" aria-labelledby="historyTitle" hidden>
+      <div class="page-heading">
+        <div><span class="eyebrow">YOUR RECENT CHANGES</span><h2 id="historyTitle">Activity</h2><p class="muted">A log of your schedule updates and coach responses.</p></div>
+      </div>
+      <section class="card"><ul id="historyList" class="history-list"></ul></section>
+      <section class="card runtime-card" aria-label="Runtime status">
+        <h2>Runtime Status</h2>
+        <dl id="keyStatusList" class="kv-list">
+          <div><dt>Local Voice & Engine</dt><dd>Checking...</dd></div>
+          <div><dt>VOICE_PROVIDER_KEY</dt><dd>key not set</dd></div>
+          <div><dt>LLM_COACH_KEY</dt><dd>key not set</dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js?v=tasks-v2"></script>
+</body>
+</html>
